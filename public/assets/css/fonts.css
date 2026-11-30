@@ -1,0 +1,70 @@
+/* ==========================================================================
+   AUTH_SYS - FUENTES AUTO-ALOJADAS MULTIFORMATO
+   Ruta de este archivo: assets/css/fonts.css
+   Ruta de fuentes:	  assets/fonts/
+   ========================================================================== */
+
+/* 1. JURA - Medium (Peso 500: Textos generales, formularios, menús) */
+@font-face {
+	font-family: 'Jura';
+	src: url('../fonts/Jura-Medium-webfont.eot');
+	src: url('../fonts/Jura-Medium-webfont.eot?#iefix') format('embedded-opentype'),
+		 url('../fonts/Jura-Medium-webfont.woff') format('woff'),
+		 url('../fonts/Jura-Medium-webfont.ttf') format('truetype'),
+		 url('../fonts/Jura-Medium-webfont.svg#jura_medium') format('svg');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* 2. JURA - DemiBold (Peso 600: Etiquetas, botones, títulos de tarjeta, ítem activo) */
+@font-face {
+	font-family: 'Jura';
+	src: url('../fonts/Jura-DemiBold-webfont.eot');
+	src: url('../fonts/Jura-DemiBold-webfont.eot?#iefix') format('embedded-opentype'),
+		 url('../fonts/Jura-DemiBold-webfont.woff') format('woff'),
+		 url('../fonts/Jura-DemiBold-webfont.ttf') format('truetype'),
+		 url('../fonts/Jura-DemiBold-webfont.svg#jura_demibold') format('svg');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* 3. ROBOTO CONDENSED - Regular (Tablas dinámicas y datos compactos) */
+@font-face {
+	font-family: 'RobotoCondensed';
+	src: url('../fonts/RobotoCondensed-Regular-webfont.eot');
+	src: url('../fonts/RobotoCondensed-Regular-webfont.eot?#iefix') format('embedded-opentype'),
+		 url('../fonts/RobotoCondensed-Regular-webfont.woff') format('woff'),
+		 url('../fonts/RobotoCondensed-Regular-webfont.ttf') format('truetype'),
+		 url('../fonts/RobotoCondensed-Regular-webfont.svg#roboto_condensedregular') format('svg');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* 4. SANTANA - Bold (Marca, títulos principales) */
+@font-face {
+	font-family: 'Santana';
+	src: url('../fonts/Santana-Bold-webfont.eot');
+	src: url('../fonts/Santana-Bold-webfont.eot?#iefix') format('embedded-opentype'),
+		 url('../fonts/Santana-Bold-webfont.woff') format('woff'),
+		 url('../fonts/Santana-Bold-webfont.ttf') format('truetype'),
+		 url('../fonts/Santana-Bold-webfont.svg#santanabold') format('svg');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* 5. VEGGILIG - Light (Subtítulos, breadcrumbs, secciones de menú y footer) */
+@font-face {
+	font-family: 'VeggiLig';
+	src: url('../fonts/VeggiLig-webfont.eot');
+	src: url('../fonts/VeggiLig-webfont.eot?#iefix') format('embedded-opentype'),
+		 url('../fonts/VeggiLig-webfont.woff') format('woff'),
+		 url('../fonts/VeggiLig-webfont.ttf') format('truetype'),
+		 url('../fonts/VeggiLig-webfont.svg#veggilig') format('svg');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}

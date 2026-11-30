@@ -1,0 +1,329 @@
+/* ==========================================================================
+   AUTH_SYS - LAYOUT PRINCIPAL (HEADER, SIDEBAR, MAIN, FOOTER)
+   ========================================================================== */
+
+.app-shell {
+	display: flex;
+	min-height: 100vh;
+}
+
+/* Indicador sutil de carga SPA en la parte superior */
+body.spa-is-navigating::before {
+	content: '';
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 3px;
+	background: linear-gradient(90deg, var(--color-primary, #0066cc), #00d2ff);
+	z-index: 99999;
+	animation: spa-bar-loading 1.2s infinite ease-in-out;
+}
+
+@keyframes spa-bar-loading {
+	0% { transform: translateX(-100%); }
+	50% { transform: translateX(0); }
+	100% { transform: translateX(100%); }
+}
+
+/* Transición suave para el contenido principal */
+.app-main.site-content {
+	transition: opacity 0.15s ease-in-out;
+}
+body.spa-is-navigating .app-main.site-content {
+	opacity: 0.7;
+	pointer-events: none;
+}
+
+/* --- SIDEBAR (MENÚ LATERAL) --- */
+.app-sidebar {
+	width: var(--sidebar-width);
+	background-color: var(--bg-sidebar);
+	color: var(--text-sidebar);
+	display: flex;
+	flex-direction: column;
+	position: fixed;
+	top: 0;
+	left: 0;
+	bottom: 0;
+	z-index: 1000;
+	transition: transform var(--transition-speed) ease;
+	overflow-y: auto;
+}
+
+.sidebar-brand {
+	height: var(--header-height);
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0 1.25rem;
+	font-family: var(--font-display); /* Santana Bold para la marca */
+	font-weight: 700;
+	font-size: 1.25rem;
+	letter-spacing: 0.03em;
+	color: #ffffff;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	text-decoration: none;
+	flex-shrink: 0;
+}
+
+.brand-logo-img {
+	width: 2rem;
+	height: 2rem;
+	object-fit: contain;
+}
+
+.sidebar-nav {
+	flex: 1;
+	padding: 1rem 0.75rem;
+}
+
+.nav-section-title {
+	font-family: var(--font-light); /* VeggiLig para títulos de sección */
+	font-size: 0.78rem;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	color: #94a3b8;
+	padding: 0.85rem 0.75rem 0.35rem;
+}
+
+.nav-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+}
+
+.nav-link {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.65rem 0.85rem;
+	min-height: 2.75rem; /* Área táctil mínima 44px */
+	border-radius: var(--radius-md);
+	color: var(--text-sidebar);
+	text-decoration: none;
+	font-family: var(--font-sans); /* Jura Medium */
+	font-size: 0.95rem;
+	font-weight: 500;
+	background: transparent;
+	border: none;
+	width: 100%;
+	cursor: pointer;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-link-content {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+	background-color: rgba(255, 255, 255, 0.08);
+	color: var(--text-sidebar-active);
+}
+
+.nav-link.is-active {
+	background-color: var(--primary-color);
+	color: #ffffff;
+	font-weight: 600; /* Activa automáticamente Jura DemiBold */
+}
+
+/* Submenús desplegables (Acordeón controlado por JS) */
+.nav-chevron {
+	transition: transform 0.25s ease;
+}
+
+.nav-item.is-open > .nav-link .nav-chevron {
+	transform: rotate(180deg);
+}
+
+.nav-submenu {
+	list-style: none;
+	margin: 0;
+	padding: 0 0 0 2.25rem;
+	max-height: 0;
+	overflow: hidden;
+	transition: max-height 0.3s ease;
+}
+
+.nav-item.is-open > .nav-submenu {
+	max-height: 500px;
+}
+
+.nav-submenu .nav-link {
+	font-size: 0.88rem;
+	min-height: 2.35rem;
+	padding: 0.45rem 0.75rem;
+}
+
+.sidebar-footer {
+	padding: 1rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+	font-family: var(--font-light); /* VeggiLig */
+	font-size: 0.82rem;
+	letter-spacing: 0.04em;
+	color: #94a3b8;
+}
+
+.sidebar-backdrop {
+	display: none;
+	position: fixed;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.6);
+	backdrop-filter: blur(2px);
+	z-index: 990;
+}
+
+/* --- ZONA PRINCIPAL (HEADER + CONTENIDO + FOOTER) --- */
+.app-workspace {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	margin-left: var(--sidebar-width);
+	transition: margin-left var(--transition-speed) ease;
+}
+
+/* Encabezado Superior */
+.app-header {
+	height: var(--header-height);
+	background-color: var(--bg-surface);
+	border-bottom: 1px solid var(--border-subtle);
+	padding: 0 1.25rem;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	position: sticky;
+	top: 0;
+	z-index: 900;
+}
+
+.header-left, .header-right {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.header-title {
+	font-size: 1.05rem;
+	font-weight: 600; /* Jura DemiBold */
+	margin: 0;
+}
+
+.user-pill {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.3rem 0.75rem;
+	border-radius: 999px;
+	background-color: var(--bg-subtle);
+	border: 1px solid var(--border-subtle);
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.user-avatar {
+	width: 1.85rem;
+	height: 1.85rem;
+	border-radius: 50%;
+	background-color: var(--primary-color);
+	color: #ffffff;
+	display: grid;
+	place-items: center;
+	font-size: 0.75rem;
+	font-weight: 600;
+	overflow: hidden;
+}
+
+.user-avatar img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Área de Despliegue (Contenido) */
+.app-main {
+	flex: 1;
+	padding: 1.5rem 1.25rem;
+	width: 100%;
+	max-width: var(--container-max);
+	margin: 0 auto;
+}
+
+.page-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+}
+
+.page-title {
+	font-family: var(--font-display); /* Santana Bold */
+	font-size: 1.65rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	margin: 0;
+}
+
+.breadcrumb {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	font-family: var(--font-light); /* VeggiLig */
+	font-size: 0.9rem;
+	letter-spacing: 0.03em;
+	color: var(--text-muted);
+	margin-top: 0.25rem;
+}
+
+/* Pie de página */
+.app-footer {
+	background-color: var(--bg-surface);
+	border-top: 1px solid var(--border-subtle);
+	padding: 1rem 1.5rem;
+	font-family: var(--font-light); /* VeggiLig */
+	font-size: 0.875rem;
+	letter-spacing: 0.02em;
+	color: var(--text-muted);
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+/* --- COMPORTAMIENTO RESPONSIVO --- */
+@media (max-width: 1023px) {
+	.app-sidebar {
+		transform: translateX(-100%);
+	}
+	.app-workspace {
+		margin-left: 0;
+	}
+	body.sidebar-mobile-open .app-sidebar {
+		transform: translateX(0);
+	}
+	body.sidebar-mobile-open .sidebar-backdrop {
+		display: block;
+	}
+	.user-name-text {
+		display: none;
+	}
+}
+
+@media (min-width: 1024px) {
+	body.sidebar-collapsed .app-sidebar {
+		transform: translateX(-100%);
+	}
+	body.sidebar-collapsed .app-workspace {
+		margin-left: 0;
+	}
+}

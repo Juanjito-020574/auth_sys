@@ -1,0 +1,20 @@
+{
+	"name": "librosandinos/auth_sys",
+	"description": "Microservicio de autenticacion ERP",
+	"type": "project",
+	"require": {
+		"php": ">=8.0",
+		"firebase/php-jwt": "^7.0",
+		"vlucas/phpdotenv": "^5.6"
+	},
+	"autoload": {
+		"psr-4": {
+			"Config\\": "config/",
+			"Src\\": "src/"
+		}
+	},
+	"config": {
+		"platform-check": false
+	},
+	"minimum-stability": "stable"
+}

@@ -1,0 +1,45 @@
+# public/.htaccess
+DirectoryIndex index.php
+
+# Ocultar el listado de directorios por seguridad
+Options -Indexes
+
+# Activar el motor de reescritura
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+
+	# 1. Si el archivo o carpeta solicitado existe físicamente en 'public/',
+	# déjalo que cargue normal (ej: imágenes, css, js, archivos .php directos si los hubiera).
+	RewriteCond %{REQUEST_FILENAME} -f [OR]
+	RewriteCond %{REQUEST_FILENAME} -d
+	RewriteRule ^ - [L]
+
+	# 2. ENMASCARAMIENTO DE EXTENSIÓN:
+	# Si la URL termina en .html o .htm, quitamos la extensión de forma lógica
+	# y redirigimos la petición interna hacia el index.php para que procese la ruta limpia.
+	# Ejemplo: /perfil.html se procesa internamente como 'perfil'
+	RewriteRule ^(.*)\.html$ index.php?route=$1 [QSA,L]
+	RewriteRule ^(.*)\.htm$ index.php?route=$1 [QSA,L]
+
+	# 3. Regla general para cualquier otra URL limpia sin extensión
+	RewriteCond %{REQUEST_FILENAME} !-f
+	RewriteCond %{REQUEST_FILENAME} !-d
+	RewriteRule ^(.*)$ index.php?route=$1 [QSA,L]
+</IfModule>
+
+# Bloquear estrictamente el acceso a archivos de configuración, entorno y git
+<FilesMatch "(\.env|composer\.json|composer\.lock|README\.md|\.git)">
+	Require all denied
+	Order deny,allow
+	Deny from all
+</FilesMatch>
+
+# Proteger la visualización de carpetas críticas del backend
+RewriteRule ^(config|src|logs|vendor)/ - [F,L]
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php85” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php85 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit

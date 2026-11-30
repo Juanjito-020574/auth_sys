@@ -1,0 +1,87 @@
+/* ==========================================================================
+   AUTH_SYS - ESTILOS BASE, ACCESIBILIDAD Y ESCALA MULTIPLATAFORMA
+   ========================================================================== */
+
+*, *::before, *::after {
+	box-sizing: border-box;
+}
+
+html {
+	font-size: 16px;
+	scroll-behavior: smooth;
+	-webkit-text-size-adjust: 100%;
+}
+
+/* Escalado automático para Pantallas Grandes y Smart TVs (Full HD / 4K) */
+@media (min-width: 1920px) {
+	html {
+		font-size: 18px;
+	}
+	:root {
+		--container-max: 1720px;
+	}
+}
+
+@media (min-width: 2560px) {
+	html {
+		font-size: 22px;
+	}
+	:root {
+		--container-max: 2100px;
+	}
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	background-color: var(--bg-main);
+	color: var(--text-main);
+	font-family: var(--font-sans);
+	font-weight: 500; /* Usa Jura Medium por defecto */
+	line-height: 1.5;
+	overflow-x: hidden;
+	transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* Foco de alta visibilidad para navegación por teclado o control remoto de TV */
+:focus-visible {
+	outline: 3px solid var(--primary-color);
+	outline-offset: 2px;
+}
+
+/* Estilos para tus iconos vectoriales SVG (Inkscape / Illustrator / Corel) */
+.ui-icon {
+	width: 1.25rem;
+	height: 1.25rem;
+	flex-shrink: 0;
+	display: inline-block;
+	vertical-align: middle;
+	fill: currentColor;
+}
+
+.ui-icon-stroke {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* Imágenes responsivas dentro de assets/images/ */
+.img-fluid {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+/* Utilidades de Tipografía, Alineación y Visibilidad */
+.font-jura		{ font-family: var(--font-sans); }
+.font-roboto	{ font-family: var(--font-condensed); }
+.font-santana	{ font-family: var(--font-display); }
+.font-veggie	{ font-family: var(--font-light); }
+.font-mono		{ font-family: var(--font-mono); }
+
+.text-left		{ text-align: left; }
+.text-center	{ text-align: center; }
+.text-right		{ text-align: right; }
+.hidden-field	{ display: none !important; }
