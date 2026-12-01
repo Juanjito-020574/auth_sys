@@ -2,12 +2,29 @@
 -- DB_RRHH.sql
 -- Base de datos: librosandinos_auth_sys
 -- Modificado por: GitHub Copilot
--- Versión: 1.0.1
+-- Versión: 1.0.2
 -- Fecha: 2026-12-01
 -- ================================================================
 
 -- Complemento de Recursos Humanos para el personal interno de auth_sys.
 -- Las demás empresas deben administrar su personal en sus propias bases.
+--
+-- ADVERTENCIA: este script elimina las tablas RRHH existentes y sus datos.
+-- Ejecutar solo cuando se desee reiniciar por completo el módulo RRHH.
+
+SET FOREIGN_KEY_CHECKS = 0;
+
+DROP TABLE IF EXISTS `rrhh_asistencia_eventos`;
+DROP TABLE IF EXISTS `rrhh_asignaciones`;
+DROP TABLE IF EXISTS `rrhh_novedades`;
+DROP TABLE IF EXISTS `rrhh_compensaciones`;
+DROP TABLE IF EXISTS `rrhh_tareas`;
+DROP TABLE IF EXISTS `rrhh_turnos`;
+DROP TABLE IF EXISTS `rrhh_departamentos`;
+DROP TABLE IF EXISTS `rrhh_puestos`;
+DROP TABLE IF EXISTS `rrhh_empleados`;
+
+SET FOREIGN_KEY_CHECKS = 1;
 
 CREATE TABLE IF NOT EXISTS `rrhh_empleados` (
   `empleado_id` int(11) NOT NULL AUTO_INCREMENT,
