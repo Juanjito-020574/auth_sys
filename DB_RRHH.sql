@@ -2,7 +2,7 @@
 -- DB_RRHH.sql
 -- Base de datos: librosandinos_auth_sys
 -- Modificado por: GitHub Copilot
--- Versión: 1.0.0
+-- Versión: 1.0.1
 -- Fecha: 2026-12-01
 -- ================================================================
 
@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS `rrhh_empleados` (
   `estado_laboral` enum('activo','suspendido','licencia','renuncia','despedido') NOT NULL DEFAULT 'activo',
   `fecha_ingreso` date NOT NULL,
   `fecha_retiro` date DEFAULT NULL,
-  `sys_status` tinyint(1) NOT DEFAULT 1,
+  `sys_status` tinyint(1) NOT NULL DEFAULT 1,
   `deleted_at` datetime DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
